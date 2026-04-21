@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teluvo – Support</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f11;
+      --surface: #1a1a1f;
+      --border: #2a2a32;
+      --accent: #4ade80;
+      --accent2: #38bdf8;
+      --text: #e8e8ee;
+      --muted: #888899;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 40px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 80px; height: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header h1 span { color: var(--accent); }
+
+    header p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 1rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Section title ── */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 48px 0 16px;
+    }
+
+    /* ── FAQ ── */
+    .faq { display: flex; flex-direction: column; gap: 2px; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    details[open] { border-color: var(--accent); }
+
+    summary {
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      color: var(--muted);
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    details[open] summary::after { transform: rotate(45deg); }
+
+    .faq-body {
+      padding: 0 20px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── Cards ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-box .icon { font-size: 2rem; }
+
+    .contact-box .info { flex: 1; min-width: 180px; }
+    .contact-box .info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .contact-box .info p { font-size: 0.9rem; color: var(--muted); }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.85; text-decoration: none; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⌨️</div>
+  <h1>Teluvo <span>Support</span></h1>
+  <p>Developer tool for remote environments, cloud servers, and automated task management.</p>
+</header>
+
+<main>
+
+  <!-- Features -->
+  <p class="section-title">What Teluvo Does</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🖥️</div>
+      <h3>Connect Dev Environments</h3>
+      <p>View and manage remote tasks directly from your mobile device.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">☁️</div>
+      <h3>Cloud Server Config</h3>
+      <p>One-tap cloud server setup and execution of common operations.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Sync Task Progress</h3>
+      <p>Real-time sync of task status, logs, and execution results.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3>AI-Assisted Ops</h3>
+      <p>Intelligent help for configuration, deployment, and troubleshooting.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <p class="section-title">Frequently Asked Questions</p>
+  <div class="faq">
+
+    <details>
+      <summary>How do I connect to my development environment?</summary>
+      <div class="faq-body">
+        Open Teluvo → Settings → tap <strong>Scan QR code to authenticate</strong> (scan the QR shown by the Teluvo desktop agent) or <strong>Enter URL manually</strong> to input your server address and credentials.
+      </div>
+    </details>
+
+    <details>
+      <summary>What connection methods are supported?</summary>
+      <div class="faq-body">
+        Teluvo supports QR-code-based pairing and manual URL entry. SSH key and token-based authentication are both supported for secure remote access.
+      </div>
+    </details>
+
+    <details>
+      <summary>Why is my device showing "Disconnected"?</summary>
+      <div class="faq-body">
+        Check that your desktop agent is running and that your phone and computer are on the same network (or your server is reachable from the internet). Verify the URL/port and that no firewall is blocking the connection.
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I add a cloud server?</summary>
+      <div class="faq-body">
+        Go to the Terminals tab → tap <strong>+</strong> → follow the guided setup to enter your server IP, port, username, and SSH key or password.
+      </div>
+    </details>
+
+    <details>
+      <summary>Is my data and credentials secure?</summary>
+      <div class="faq-body">
+        Yes. Credentials such as SSH keys, API tokens, and access keys are encrypted in transit and stored with enhanced safeguards. We do not sell or share your credentials with third parties. See our <a href="teluvo-privacy.html">Privacy Policy</a> for details.
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I cancel or manage my subscription?</summary>
+      <div class="faq-body">
+        Subscriptions are managed through the App Store. Go to <strong>Settings → Apple ID → Subscriptions</strong> on your iPhone to manage or cancel.
+      </div>
+    </details>
+
+    <details>
+      <summary>The app crashed or a feature isn't working — what should I do?</summary>
+      <div class="faq-body">
+        Try force-quitting and relaunching the app. If the issue persists, email us at <a href="mailto:xiaoyeui@gmail.com">xiaoyeui@gmail.com</a> with your device model, iOS version, app version, and a brief description of what happened.
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I delete my account and data?</summary>
+      <div class="faq-body">
+        You can submit an account deletion request via in-app Help / Feedback, or by emailing <a href="mailto:xiaoyeui@gmail.com">xiaoyeui@gmail.com</a>. We will process your request within 15 business days.
+      </div>
+    </details>
+
+  </div>
+
+  <!-- Contact -->
+  <p class="section-title">Contact Support</p>
+  <div class="contact-box">
+    <div class="icon">✉️</div>
+    <div class="info">
+      <h3>Email Support</h3>
+      <p>We typically respond within 1–3 business days.</p>
+    </div>
+    <a class="btn" href="mailto:xiaoyeui@gmail.com">xiaoyeui@gmail.com</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    &copy; 2026 Teluvo · SIMON XIANG &nbsp;·&nbsp;
+    <a href="teluvo-privacy.html">Privacy Policy</a>
+  </p>
+</footer>
+
+</body>
+</html>
